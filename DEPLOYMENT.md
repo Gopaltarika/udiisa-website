@@ -5,6 +5,48 @@ This guide deploys:
 - Admin panel: `admin`
 - API: `backend` (Node + MongoDB)
 
+## GitHub Actions CI/CD (VPS)
+
+On every push to `main` (and via **Actions → Deploy to VPS → Run workflow**), GitHub SSH's into the VPS and runs `deploy.sh`.
+
+Vercel Git deploys are turned off from this repo (`vercel.json`). Disconnect the three Vercel projects in the Vercel dashboard as well (they stay linked until an owner clicks Disconnect):
+- `udiisa-website`
+- `udiisa-website-2oup`
+- `udiisa-website-x36s`
+
+### GitHub secrets
+
+Repo → **Settings → Secrets and variables → Actions → New repository secret**.
+
+| Secret | Value |
+|---|---|
+| `VPS_HOST` | `76.13.244.2` |
+| `VPS_PORT` | `2222` |
+| `VPS_USER` | `root` |
+| `VPS_SSH_KEY` | Full **private** key (`-----BEGIN OPENSSH PRIVATE KEY-----` … `-----END OPENSSH PRIVATE KEY-----`) |
+| `VPS_SSH_FINGERPRINT` | `SHA256:GmM/7cS8nKIJ2OLvJO7QkYgBTo8hFczgvMRPk/dWZAA` |
+
+`VPS_SSH_KEY` is the only secret that is truly confidential. Host / port / user are listed so they can be rotated without editing the workflow.
+
+### Deploy SSH key (one-time)
+
+On your Mac:
+
+```bash
+ssh-keygen -t ed25519 -f ~/.ssh/udiisa_deploy -C "github-actions-udiisa" -N ""
+pbcopy < ~/.ssh/udiisa_deploy
+```
+
+Paste that private key into `VPS_SSH_KEY`. Then install the **public** key on the VPS:
+
+```bash
+ssh -p 2222 root@76.13.244.2 "mkdir -p ~/.ssh && chmod 700 ~/.ssh && echo '$(cat ~/.ssh/udiisa_deploy.pub)' >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys"
+```
+
+Open **port 2222** for GitHub-hosted runners (or at least do not IP-restrict SSH to only your home IP), otherwise the Action will hang on connect.
+
+Server env files stay on the VPS and are not in GitHub secrets: `backend/.env`, `webfrontend/.env.production`, `admin/.env.production`.
+
 ## 1) Domains and target architecture
 
 Recommended:
