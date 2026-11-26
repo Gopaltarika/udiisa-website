@@ -15,16 +15,25 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
+      - name: Check deploy key secret
+        env:
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+        run: |
+          if [ -z "$VPS_SSH_KEY" ]; then
+            echo "Missing GitHub secret VPS_SSH_KEY."
+            echo "Add the udiisa_deploy private key at Settings → Secrets and variables → Actions."
+            exit 1
+          fi
+
       - name: Deploy over SSH
         uses: appleboy/ssh-action@v1.2.2
         with:
-          host: ${{ secrets.VPS_HOST }}
-          username: ${{ secrets.VPS_USER }}
+          host: 76.13.244.2
+          port: "2222"
+          username: root
           key: ${{ secrets.VPS_SSH_KEY }}
-          port: ${{ secrets.VPS_PORT }}
-          fingerprint: ${{ secrets.VPS_SSH_FINGERPRINT }}
+          fingerprint: SHA256:GmM/7cS8nKIJ2OLvJO7QkYgBTo8hFczgvMRPk/dWZAA
           command_timeout: 30m
-          script_stop: true
           script: |
             set -euo pipefail
             cd /var/www/udiisa-website
