@@ -14,7 +14,7 @@ import { BsShieldFillCheck, BsStarFill } from 'react-icons/bs'
 import { GiLaurelCrown, GiTargetArrows } from 'react-icons/gi'
 import PageHero from '../../../../shared/components/PageHero'
 import aboutimg from '@/assets/images/about-img.webp'
-import deepali from '@/assets/images/deepali.webp'
+import deepikaJain from '@/assets/images/deepika-jain.webp'
 import SEO from '@/shared/components/SEO'
 import AboutFaqSection, { buildFaqSchema } from './AboutFaqSection'
 /* ═══════════════════════════════════════════════════════
@@ -94,13 +94,13 @@ const VALUES = [
 
 const TEAM = [
   {
-    name: 'Miss Deepali',
-    credential: 'LL.M',
-    role: 'Assistant Manager',
+    name: 'Ms Deepika Jain',
+    credential: '',
+    role: 'Yoga Instructor & Event Manager',
     org: 'UDIISA',
-    img: deepali,
-    bio: 'With a Master of Laws and a calm, precise way of working, Miss Deepali brings legal clarity and operational discipline to UDIISA. As Assistant Manager she keeps programmes organised, members supported, and partnerships on track — so talented players receive timely guidance, dignity, and a fair chance to grow.',
-    highlights: ['Legal Affairs', 'Operations', 'Member Support'],
+    img: deepikaJain,
+    bio: 'Ms Deepika Jain brings warmth, energy, and quiet strength to UDIISA. As a Yoga Instructor she helps players and members stay centred, confident, and physically ready. As Event Manager she plans gatherings with care — so every programme feels welcoming, well-run, and true to our mission of lifting talent with dignity.',
+    highlights: ['Yoga', 'Events', 'Wellness'],
   },
 ]
 
@@ -281,10 +281,12 @@ growth and pride of the nation.
                       <h3 className="text-[22px] sm:text-[24px] font-extrabold text-[#0B1E4B] !m-0 leading-tight">
                         {member.name}
                       </h3>
-                      <span className="inline-flex items-center gap-[4px] rounded-full bg-[#e8ecf8] text-[#0B1E4B] text-[11px] font-extrabold !px-[10px] !py-[3px]">
-                        <MdVerified className="text-[#F05A1A] text-[13px]" />
-                        {member.credential}
-                      </span>
+                      {member.credential ? (
+                        <span className="inline-flex items-center gap-[4px] rounded-full bg-[#e8ecf8] text-[#0B1E4B] text-[11px] font-extrabold !px-[10px] !py-[3px]">
+                          <MdVerified className="text-[#F05A1A] text-[13px]" />
+                          {member.credential}
+                        </span>
+                      ) : null}
                     </div>
                     <p className="text-[#F05A1A] font-bold text-[14px] !m-0 !mb-[16px]">
                       {member.role} <span className="text-slate-400 font-semibold">·</span> {member.org}
