@@ -7,7 +7,7 @@ export default function DonateNow() {
       <SEO
         title="Donate to UDIISA NGO | Support Athletes"
         description="Donate to UDIISA, a sports NGO in India, to fund training, nutrition, kits and coaching for talented young athletes."
-        keywords="donate UDIISA, UDIISA NGO donation, donate to sports NGO India, support UDIISA athletes"
+        keywords="donate UDIISA, UDIISA NGO donation, donate to sports NGO India, support UDIISA athletes, support underprivileged athletes India, sports equipment donation NGO India, sports charity trust India, CSR sports funding India"
         schema={{
           "@context": "https://schema.org",
           "@type": "DonateAction",

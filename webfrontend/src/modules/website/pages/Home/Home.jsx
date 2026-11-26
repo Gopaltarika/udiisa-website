@@ -85,7 +85,7 @@ const Home = () => {
       <SEO
         title="UDIISA | UDI International Sports Association | Sports NGO India"
         description="UDIISA (UDI International Sports Association) is the official sports NGO website for athlete training, mentorship, scholarships and grassroots sports development in India."
-        keywords="UDIISA official website, UDIISA NGO, sports NGO India, NGO for athletes India, athlete sponsorship NGO, sports scholarship NGO"
+        keywords="UDIISA official website, UDIISA NGO, sports NGO India, NGO for athletes India, athlete sponsorship NGO, sports scholarship NGO, sports for development India, CSR sports funding India, Indian sports foundation"
         schema={{
           "@context": "https://schema.org",
           "@type": "WebPage",

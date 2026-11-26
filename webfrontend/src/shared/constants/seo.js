@@ -22,7 +22,7 @@ export const BRAND_NAMES = [
 ];
 
 export const NGO_KEYWORDS =
-  "UDIISA, UDIISA NGO, UDIISA official website, UDIISA India, UDI International Sports Association, UDI ISA, UDI Sports, sports NGO India, sports NGO in India, non profit sports organization India, NGO for athletes India, athlete sponsorship NGO, sports scholarship NGO India, grassroots sports NGO, sports charity India, sports development NGO, NGO supporting sportspersons, youth sports NGO India, sports welfare organization India, donate to sports NGO";
+  "UDIISA, UDIISA NGO, UDIISA official website, UDIISA India, UDI International Sports Association, UDI ISA, UDI Sports, sports NGO India, sports NGO in India, non profit sports organization India, NGO for athletes India, athlete sponsorship NGO, sports scholarship NGO India, grassroots sports NGO, sports charity India, sports development NGO, NGO supporting sportspersons, youth sports NGO India, sports welfare organization India, donate to sports NGO, sports for development India, CSR sports funding India, sports scholarship for athletes in India, rural sports development NGO, sports talent hunt India, Olympic athlete support NGO India, financial aid for Indian sportspersons, support underprivileged athletes India, grassroots athlete identification India, sports equipment donation NGO India, Indian sports foundation, sports mentorship program India, youth sports training academy India, sports charity trust India, sports grants and funding for athletes";
 
 export const DEFAULT_TITLE =
   "UDIISA | UDI International Sports Association | Sports NGO India";
@@ -72,6 +72,20 @@ export const organizationSchema = () => ({
     "youth sports",
     "sports mentorship",
     "UDIISA",
+    "sports for development India",
+    "CSR sports funding India",
+    "sports scholarship for athletes in India",
+    "rural sports development NGO",
+    "sports talent hunt India",
+    "Olympic athlete support NGO India",
+    "financial aid for Indian sportspersons",
+    "support underprivileged athletes India",
+    "grassroots athlete identification India",
+    "sports equipment donation NGO India",
+    "Indian sports foundation",
+    "youth sports training academy India",
+    "sports charity trust India",
+    "sports grants and funding for athletes",
   ],
   areaServed: { "@type": "Country", name: "India" },
   address: POSTAL_ADDRESS,

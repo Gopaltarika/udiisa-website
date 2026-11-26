@@ -215,7 +215,7 @@ export default function EventsPage() {
       <SEO
         title="UDIISA Events & Tournaments"
         description="Follow upcoming UDIISA sports events, tournaments, talent hunts and match schedules across India."
-        keywords="UDIISA events, UDIISA tournaments, UDIISA talent hunt, sports events India NGO"
+        keywords="UDIISA events, UDIISA tournaments, UDIISA talent hunt, sports events India NGO, sports talent hunt India, youth sports training academy India, sports mentorship program India"
       />
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap');

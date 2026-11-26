@@ -20,7 +20,7 @@ const TalentedPlayers = () => {
       <SEO
         title="UDIISA Talented Players & Sponsored Athletes"
         description="Meet rising athletes supported by UDIISA — talent stories, achievements and journeys powered by UDI International Sports Association."
-        keywords="UDIISA talented players, UDIISA sponsored athletes, grassroots athletes India"
+        keywords="UDIISA talented players, UDIISA sponsored athletes, grassroots athletes India, sports scholarship for athletes in India, financial aid for Indian sportspersons, grassroots athlete identification India, Olympic athlete support NGO India"
         schema={{
           "@context": "https://schema.org",
           "@type": "ItemList",
