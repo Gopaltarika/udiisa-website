@@ -25,18 +25,21 @@ jobs:
             exit 1
           fi
 
+      - uses: actions/checkout@v4
+
       - name: Deploy over SSH
-        uses: appleboy/ssh-action@v1.2.2
-        with:
-          host: 76.13.244.2
-          port: "2222"
-          username: root
-          key: ${{ secrets.VPS_SSH_KEY }}
-          fingerprint: SHA256:GmM/7cS8nKIJ2OLvJO7QkYgBTo8hFczgvMRPk/dWZAA
-          command_timeout: 30m
-          script: |
-            set -euo pipefail
-            cd /var/www/udiisa-website
-            git fetch --prune origin main
-            git reset --hard origin/main
-            bash ./deploy.sh
+        env:
+          SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+        run: |
+          set -euo pipefail
+          umask 077
+          KEY=$(mktemp)
+          printf '%s\n' "$SSH_KEY" > "$KEY"
+          ssh -4 -i "$KEY" -p 2222 \
+            -o IdentitiesOnly=yes \
+            -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$GITHUB_WORKSPACE/ops/ssh/known_hosts" \
+            root@76.13.244.2 \
+            'cd /var/www/udiisa-website && git fetch --prune origin main && git reset --hard origin/main && bash ./deploy.sh'
+          rm -f "$KEY"
